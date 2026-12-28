@@ -3,33 +3,38 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Saloni Chourasiya | AI/ML Engineer and Physicist</title>
-<meta name="description" content="Saloni Chourasiya is an AI/ML engineer with a physics background, working on weak supervision, document and vision-language pipelines, and inverse problems. Based in Austria, open to roles in Europe.">
-<meta property="og:title" content="Saloni Chourasiya | AI/ML Engineer and Physicist">
+<title>Saloni Chourasiya | Inverse Problems in AI/ML and Physics</title>
+<meta name="description" content="Saloni Chourasiya is an AI/ML engineer with a physics background, recovering reliable structure from indirect, noisy signals: weak supervision, document and vision-language pipelines, and inverse modeling for hardware.">
+<meta property="og:title" content="Saloni Chourasiya | Inverse Problems in AI/ML and Physics">
 <meta property="og:description" content="Turning indirect, incomplete signals into reliable estimates: from radiology reports to photonic chips.">
 <meta property="og:type" content="website">
+<meta property="og:image" content="og-image.png">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
   :root {
     --primary: #1565c0;
     --primary-dark: #0d47a1;
+    --signal: #c77d0a;
     --text-main: #2b2b2b;
-    --text-muted: #6c757d;
+    --text-muted: #5a6268;
     --bg-color: #ffffff;
     --bg-alt: #f8f9fa;
     --border-color: #e9ecef;
-    --font-heading: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
-    --font-body: 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+    --font-heading: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif;
+    --font-body: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif;
+    --font-mono: 'IBM Plex Mono', 'SFMono-Regular', Consolas, monospace;
   }
 
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
       --primary: #64a8f0;
       --primary-dark: #90c2f7;
+      --signal: #e0a84a;
       --text-main: #e8e8e8;
       --text-muted: #9aa3ab;
       --bg-color: #15181c;
@@ -38,8 +43,19 @@
     }
   }
 
+  :root[data-theme="dark"] {
+    --primary: #64a8f0;
+    --primary-dark: #90c2f7;
+    --signal: #e0a84a;
+    --text-main: #e8e8e8;
+    --text-muted: #9aa3ab;
+    --bg-color: #15181c;
+    --bg-alt: #1d2126;
+    --border-color: #2a2f35;
+  }
+
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  html { scroll-behavior: smooth; scroll-padding-top: 90px; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
   body {
@@ -59,7 +75,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 1.1rem 5%;
+    padding: 0.9rem 5%;
     background: var(--bg-color);
     border-bottom: 1px solid var(--border-color);
     position: sticky;
@@ -69,18 +85,32 @@
   nav .brand {
     font-family: var(--font-heading);
     font-weight: 700;
-    font-size: 1.2rem;
+    font-size: 1.15rem;
     color: var(--text-main);
+    letter-spacing: -0.01em;
   }
   nav .brand:hover { text-decoration: none; color: var(--primary); }
-  nav ul { list-style: none; display: flex; gap: 1.6rem; }
+  nav ul { list-style: none; display: flex; gap: 1.4rem; align-items: center; }
   nav ul li a {
     font-family: var(--font-heading);
-    font-size: 0.95rem;
-    font-weight: 600;
+    font-size: 0.9rem;
+    font-weight: 500;
     color: var(--text-muted);
   }
   nav ul li a:hover { color: var(--primary); text-decoration: none; }
+
+  .theme-toggle {
+    background: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--text-muted);
+    border-radius: 6px;
+    padding: 5px 9px;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    cursor: pointer;
+    line-height: 1;
+  }
+  .theme-toggle:hover { color: var(--primary); border-color: var(--primary); }
 
   .container { max-width: 900px; margin: 0 auto; padding: 0 24px; }
 
@@ -91,28 +121,80 @@
     align-items: center;
     justify-content: space-between;
     gap: 40px;
-    padding: 80px 0 48px;
+    padding: 72px 0 40px;
   }
   .profile-content { flex: 1; min-width: 300px; }
   .profile-content h1 {
     font-family: var(--font-heading);
     font-size: 2.6rem;
     font-weight: 700;
-    line-height: 1.15;
-    margin-bottom: 0.4rem;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.35rem;
   }
   .profile-content .subtitle {
-    font-size: 1.2rem;
-    color: var(--text-muted);
-    margin-bottom: 1.8rem;
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+    color: var(--primary);
+    letter-spacing: 0.01em;
+    margin-bottom: 1.4rem;
   }
-  .profile-content p { font-size: 1.05rem; margin-bottom: 1.1rem; max-width: 62ch; }
-  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 1.4rem; }
+  .capability-line {
+    font-size: 1.15rem;
+    font-weight: 500;
+    line-height: 1.5;
+    margin-bottom: 1.1rem;
+    max-width: 60ch;
+  }
+  .profile-content p { font-size: 1.02rem; margin-bottom: 1rem; max-width: 62ch; }
+  .open-to {
+    font-family: var(--font-mono);
+    font-size: 0.86rem;
+    color: var(--text-muted);
+    border-left: 2px solid var(--signal);
+    padding-left: 12px;
+    margin: 1.2rem 0 0.6rem;
+    max-width: 60ch;
+  }
+
+  /* Proof strip */
+  .proof-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    margin: 1.8rem 0 1.4rem;
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+    max-width: 62ch;
+  }
+  .proof-strip .proof {
+    padding: 14px 14px 14px 0;
+    border-right: 1px solid var(--border-color);
+  }
+  .proof-strip .proof:last-child { border-right: none; padding-right: 0; }
+  .proof-strip .proof:nth-child(2) { padding-left: 14px; }
+  .proof-strip .proof:nth-child(3) { padding-left: 14px; }
+  .proof-number {
+    font-family: var(--font-mono);
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: var(--primary);
+    line-height: 1.1;
+  }
+  .proof-label {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    line-height: 1.35;
+    margin-top: 4px;
+  }
+
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 1.2rem; }
   .btn {
     display: inline-block;
-    padding: 10px 20px;
+    padding: 10px 18px;
     border-radius: 6px;
     font-weight: 500;
+    font-size: 0.95rem;
     border: 1px solid var(--primary);
   }
   .btn-primary { background: var(--primary); color: #fff; }
@@ -120,25 +202,63 @@
   .btn-secondary { background: transparent; color: var(--primary); }
   .btn-secondary:hover { background: var(--bg-alt); text-decoration: none; }
 
-  .profile-image-container { flex: 0 0 250px; display: flex; justify-content: center; }
+  .profile-image-container { flex: 0 0 200px; display: flex; justify-content: center; }
   .profile-image {
-    width: 250px;
-    height: 250px;
-    border-radius: 50%;
+    width: 200px;
+    height: 200px;
+    border-radius: 12px;
     object-fit: cover;
-    border: 4px solid var(--bg-alt);
+    border: 1px solid var(--border-color);
+    background: var(--bg-alt);
+  }
+  .profile-image-fallback {
+    width: 200px;
+    height: 200px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-alt);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    text-align: center;
+    padding: 12px;
   }
 
-  section { padding: 56px 0; }
+  /* Signal motif */
+  .signal-motif {
+    margin: 0 0 8px;
+    max-width: 62ch;
+    height: 64px;
+    display: block;
+  }
+  .signal-motif .noise { fill: none; stroke: var(--text-muted); stroke-width: 1; opacity: 0.35; }
+  .signal-motif .fit { fill: none; stroke: var(--signal); stroke-width: 1.75; stroke-linecap: round; }
+  .signal-motif .dot { fill: var(--signal); opacity: 0.85; }
+
+  section { padding: 52px 0; }
   section h2 {
     font-family: var(--font-heading);
-    font-size: 1.7rem;
+    font-size: 1.6rem;
     font-weight: 700;
-    margin-bottom: 12px;
+    letter-spacing: -0.01em;
+    margin-bottom: 10px;
   }
-  .section-intro { color: var(--text-muted); margin-bottom: 36px; max-width: 62ch; }
+  .section-intro { color: var(--text-muted); margin-bottom: 32px; max-width: 62ch; }
 
-  /* Focus areas: a plain three-column strip, not cards */
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--primary);
+    margin-bottom: 6px;
+    display: block;
+  }
+
+  /* Focus strip */
   .focus-strip {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -149,78 +269,169 @@
   }
   .focus-strip h3 {
     font-family: var(--font-heading);
-    font-size: 1.05rem;
+    font-size: 1.02rem;
     font-weight: 700;
     margin-bottom: 6px;
   }
-  .focus-strip p { font-size: 0.97rem; color: var(--text-muted); }
+  .focus-strip p { font-size: 0.95rem; color: var(--text-muted); }
+  .focus-strip .focus-link {
+    display: inline-block;
+    margin-top: 8px;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+  }
 
   /* Work */
   .work-list { display: flex; flex-direction: column; gap: 44px; }
   .work-item h3 {
     font-family: var(--font-heading);
-    font-size: 1.2rem;
+    font-size: 1.18rem;
     font-weight: 700;
     margin-bottom: 4px;
   }
-  .work-item .work-context { font-size: 0.93rem; color: var(--text-muted); margin-bottom: 12px; }
+  .work-item .work-context { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 12px; font-family: var(--font-mono); }
   .work-item p { margin-bottom: 10px; max-width: 70ch; }
   .work-item ul { padding-left: 18px; margin-bottom: 10px; max-width: 70ch; }
   .work-item li { margin-bottom: 6px; }
-  .work-item .stack { font-size: 0.9rem; color: var(--text-muted); }
+  .work-item .lead-outcome {
+    font-weight: 500;
+    border-left: 2px solid var(--primary);
+    padding-left: 12px;
+    margin-bottom: 12px;
+  }
+  .work-item .stack { font-size: 0.86rem; color: var(--text-muted); font-family: var(--font-mono); }
   .work-item .links a { font-weight: 500; margin-right: 18px; }
 
-  /* Timeline entries */
+  .decision-log {
+    background: var(--bg-alt);
+    border: 1px solid var(--border-color);
+    border-left: 3px solid var(--signal);
+    border-radius: 6px;
+    padding: 12px 14px;
+    margin: 12px 0;
+    font-size: 0.92rem;
+    max-width: 70ch;
+  }
+  .decision-log strong {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--signal);
+    display: block;
+    margin-bottom: 3px;
+  }
+  .next-step {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    max-width: 70ch;
+    margin: 8px 0;
+  }
+  .next-step strong { color: var(--text-main); font-weight: 600; }
+
+  /* Timeline */
   .entry { display: flex; flex-wrap: wrap; margin-bottom: 36px; gap: 24px; }
   .entry:last-child { margin-bottom: 0; }
   .entry-meta { flex: 0 0 200px; }
-  .entry-date { font-size: 0.95rem; color: var(--text-muted); font-weight: 500; }
+  .entry-date { font-family: var(--font-mono); font-size: 0.86rem; color: var(--text-muted); font-weight: 500; }
   .entry-content { flex: 1; min-width: 300px; }
   .entry-title {
     font-family: var(--font-heading);
     font-weight: 700;
-    font-size: 1.1rem;
+    font-size: 1.08rem;
     margin-bottom: 2px;
   }
-  .entry-org { color: var(--text-muted); margin-bottom: 10px; font-size: 0.95rem; }
+  .entry-org { color: var(--text-muted); margin-bottom: 10px; font-size: 0.93rem; }
   .entry-desc ul { padding-left: 18px; }
   .entry-desc li { margin-bottom: 6px; }
 
   .subhead {
     font-family: var(--font-heading);
-    font-size: 1.05rem;
+    font-size: 1.02rem;
     font-weight: 600;
     color: var(--text-muted);
-    margin: 48px 0 24px;
+    margin: 44px 0 22px;
   }
 
   /* Now */
   .now-list { list-style: none; max-width: 70ch; }
-  .now-list li { padding: 10px 0; border-bottom: 1px solid var(--border-color); }
+  .now-list li { padding: 12px 0; border-bottom: 1px solid var(--border-color); }
   .now-list li:last-child { border-bottom: none; }
-  .updated { margin-top: 16px; font-size: 0.9rem; color: var(--text-muted); }
+  .now-list .now-label {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--primary);
+    display: block;
+    margin-bottom: 2px;
+  }
+  .updated { margin-top: 16px; font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); }
+
+  /* Notes */
+  .note-teaser {
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 18px 20px;
+    max-width: 70ch;
+    background: var(--bg-alt);
+  }
+  .note-teaser h3 {
+    font-family: var(--font-heading);
+    font-size: 1.08rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .note-teaser p { font-size: 0.95rem; color: var(--text-muted); margin-bottom: 10px; }
+  .note-teaser .note-meta {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--text-muted);
+  }
 
   /* Contact */
   .contact-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
-  .contact-list li a { font-size: 1.1rem; font-weight: 500; }
+  .contact-list li a { font-size: 1.05rem; font-weight: 500; }
 
   footer {
     text-align: center;
     padding: 36px 0;
     border-top: 1px solid var(--border-color);
     color: var(--text-muted);
-    font-size: 0.9rem;
+    font-size: 0.86rem;
     margin-top: 32px;
+    font-family: var(--font-mono);
   }
 
   @media (max-width: 768px) {
-    .profile-section { flex-direction: column-reverse; text-align: center; padding-top: 48px; }
-    .profile-content p { margin-left: auto; margin-right: auto; }
+    .profile-section { flex-direction: column-reverse; text-align: center; padding-top: 44px; }
+    .profile-content p, .capability-line, .open-to { margin-left: auto; margin-right: auto; }
+    .open-to { text-align: left; }
+    .proof-strip { margin-left: auto; margin-right: auto; }
+    .signal-motif { margin-left: auto; margin-right: auto; }
     .hero-actions { justify-content: center; }
     .entry-meta { flex: 0 0 100%; margin-bottom: -16px; }
-    .entry-date { font-size: 0.85rem; color: var(--primary); }
-    nav { flex-direction: column; gap: 0.8rem; padding: 1rem; }
-    nav ul { flex-wrap: wrap; justify-content: center; gap: 1rem; }
+    .entry-date { font-size: 0.8rem; color: var(--primary); }
+    nav { flex-direction: column; gap: 0.7rem; padding: 0.9rem 1rem; }
+    nav ul { flex-wrap: wrap; justify-content: center; gap: 0.9rem; }
+    html { scroll-padding-top: 120px; }
+    .proof-strip { grid-template-columns: 1fr; }
+    .proof-strip .proof { border-right: none; border-bottom: 1px solid var(--border-color); padding: 12px 0; }
+    .proof-strip .proof:last-child { border-bottom: none; }
+    .proof-strip .proof:nth-child(2),
+    .proof-strip .proof:nth-child(3) { padding-left: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .signal-motif .fit { animation: none; }
+  }
+  @keyframes draw {
+    from { stroke-dashoffset: 400; }
+    to { stroke-dashoffset: 0; }
+  }
+  .signal-motif .fit {
+    stroke-dasharray: 400;
+    animation: draw 1.6s ease-out forwards;
   }
 </style>
 </head>
@@ -234,7 +445,9 @@
     <li><a href="#work">Work</a></li>
     <li><a href="#experience">Experience</a></li>
     <li><a href="#now">Now</a></li>
+    <li><a href="#notes">Notes</a></li>
     <li><a href="#contact">Contact</a></li>
+    <li><button class="theme-toggle" id="themeToggle" aria-label="Toggle color theme">theme</button></li>
   </ul>
 </nav>
 
@@ -244,17 +457,50 @@
   <section id="about" class="profile-section">
     <div class="profile-content">
       <h1>Saloni Chourasiya</h1>
-      <div class="subtitle">AI/ML engineer with a physics background</div>
+      <div class="subtitle">AI/ML engineer · physicist · inverse problems</div>
+
+      <p class="capability-line">
+        I build ML systems that extract reliable structure from noisy, indirect data —
+        weak-supervision pipelines, document and vision-language extraction, and
+        inverse modeling for hardware.
+      </p>
+
+      <svg class="signal-motif" viewBox="0 0 600 64" role="img" aria-label="Noisy measurements with a fitted signal curve">
+        <path class="noise" d="M0,40 L18,22 L36,48 L54,18 L72,44 L90,30 L108,52 L126,20 L144,46 L162,34 L180,50 L198,16 L216,42 L234,28 L252,54 L270,22 L288,46 L306,36 L324,48 L342,24 L360,44 L378,30 L396,52 L414,20 L432,46 L450,34 L468,50 L486,18 L504,42 L522,28 L540,54 L558,22 L576,46 L594,32 L600,38"/>
+        <path class="fit" d="M0,42 C120,40 180,34 240,30 C320,24 380,20 440,20 C500,20 560,22 600,24"/>
+        <circle class="dot" cx="240" cy="30" r="2.5"/>
+        <circle class="dot" cx="440" cy="20" r="2.5"/>
+        <circle class="dot" cx="600" cy="24" r="2.5"/>
+      </svg>
+
       <p>
-        I turn indirect, incomplete signals into reliable estimates. That has meant
-        pulling diagnoses out of free-text radiology reports, structured fields out of
-        hospital bills, and device parameters out of photonic chip measurements.
+        That has meant pulling diagnoses out of free-text radiology reports, structured fields
+        out of hospital bills, and device parameters out of photonic chip measurements.
       </p>
       <p>
-        I studied physics at IISc Bangalore and the University of Innsbruck, then spent a
-        year building ML systems at a healthcare startup, from first prototype to client demo.
+        I studied physics at IISc Bangalore and the University of Innsbruck, then spent a year
+        building ML systems at a healthcare startup, from first prototype to client demo.
       </p>
-     
+
+      <div class="proof-strip" aria-label="Selected results">
+        <div class="proof">
+          <div class="proof-number">0.94</div>
+          <div class="proof-label">ACL AUC from LLM-generated labels, validated against experts</div>
+        </div>
+        <div class="proof">
+          <div class="proof-number">75%</div>
+          <div class="proof-label">structured extraction across ~100 hospital bills</div>
+        </div>
+        <div class="proof">
+          <div class="proof-number">10%</div>
+          <div class="proof-label">imaging resolution gain from closed-loop optics</div>
+        </div>
+      </div>
+
+      <p class="open-to">
+        Open to AI/ML roles in Europe — especially hardware/software boundary work and AI security research.
+      </p>
+
       <div class="hero-actions">
         <a class="btn btn-primary" href="mailto:saloni.edpa@gmail.com">Get in touch</a>
         <a class="btn btn-secondary" href="cv.pdf" target="_blank" rel="noopener">Download CV (PDF)</a>
@@ -262,78 +508,119 @@
     </div>
 
     <div class="profile-image-container">
-      <img src="profile-picture.jpg" alt="Portrait of Saloni Chourasiya" class="profile-image">
+      <img src="profile-picture.jpg" alt="Portrait of Saloni Chourasiya" class="profile-image"
+           onerror="this.outerHTML='<div class=&quot;profile-image-fallback&quot;>add profile-picture.jpg</div>'">
     </div>
   </section>
 
   <!-- WHAT I DO -->
   <div class="focus-strip" aria-label="Areas of focus">
     <div>
-      <h3>Learning from weak labels</h3>
+      <h3>Recovering labels from weak signals</h3>
       <p>Using language models to generate training labels where expert annotation is scarce, and checking them against clinician-verified cases.</p>
+      <a class="focus-link" href="#work">See the radiology work &rarr;</a>
     </div>
     <div>
-      <h3>Document and vision-language pipelines</h3>
+      <h3>Structuring unobserved text and images</h3>
       <p>Turning scans, bills and reports into structured data, with model choices backed by head-to-head comparisons.</p>
+      <a class="focus-link" href="#work">See the document work &rarr;</a>
     </div>
     <div>
-      <h3>Inverse problems and optimization</h3>
-      <p>Recovering hidden parameters from hardware and spectral data, and closing the loop with feedback-driven optimizers.</p>
+      <h3>Inverting hardware measurements</h3>
+      <p>Recovering hidden device parameters from spectral and chip data, and closing the loop with feedback-driven optimizers.</p>
+      <a class="focus-link" href="#work">See the optics work &rarr;</a>
     </div>
   </div>
 
   <!-- WORK -->
   <section id="work">
-    <h2>Selected work</h2>
+    <span class="eyebrow">Selected work</span>
+    <h2>Inverse problems I&rsquo;ve solved</h2>
     <p class="section-intro">A mix of ongoing research, industry projects and physics-lab work. The common thread is estimating something you can&rsquo;t observe directly.</p>
 
     <div class="work-list">
 
       <div class="work-item">
         <h3>Knee MRI abnormality detection from radiology reports</h3>
-        <div class="work-context">Kaggle RSNA challenge, ongoing</div>
+        <div class="work-context">Kaggle RSNA challenge · ongoing</div>
+        <p class="lead-outcome">
+          Macro AUC 0.78 across 12 findings from LLM-generated labels, validated against expert
+          annotations — no manual labeling. ACL alone reaches 0.944.
+        </p>
         <p>
           A weakly supervised pipeline for 12 knee findings. MedGemma-4B reads more than 4,400
           multilingual radiology reports (9 languages) and returns a label, a confidence score and a
           verbatim evidence quote for each finding, so every label can be traced back to the text.
         </p>
         <ul>
-          <li>Checked against 58 expert-labelled reports. Macro AUC across all 12 findings is currently 0.78 and still improving; the ACL label alone reaches 0.944.</li>
+          <li>Checked against 58 expert-labelled reports. Macro AUC across all 12 findings is currently 0.78 and still improving.</li>
           <li>The imaging model is an MRNet-style multi-view CNN (pretrained AlexNet per MRI plane, slice-wise max-pooling) trained on the LLM-generated labels instead of expert annotations.</li>
         </ul>
-        <p class="stack">PyTorch, MedGemma, multi-label classification</p>
+        <div class="decision-log">
+          <strong>Decision log</strong>
+          Why MedGemma-4B over a larger model? Needed verbatim evidence quotes per finding for
+          traceability; a bigger model improved label quality marginally but tripled inference cost
+          and lost the quote grounding. Validated against 58 expert-labelled reports before trusting
+          the labels.
+        </div>
+        <p class="next-step"><strong>Next:</strong> ablate the evidence-quote constraint and test whether label noise from the LLM correlates with report length or language.</p>
+        <p class="stack">PyTorch · MedGemma · multi-label classification</p>
         <p class="links"><a href="https://github.com/saloni644c/knee-abnormality" target="_blank" rel="noopener">Code on GitHub</a></p>
       </div>
 
       <div class="work-item">
         <h3>Document extraction and claim review for hospital bills</h3>
-        <div class="work-context">Kare4u Healthcare Solutions, 2025 to 2026</div>
+        <div class="work-context">Kare4u Healthcare Solutions · 2025 to 2026</div>
+        <p class="lead-outcome">
+          Structured extraction succeeded on 75% of nearly 100 documents; roughly 85% of line items
+          handled correctly on 100 hospital bills, with the rest routed to human review.
+        </p>
         <ul>
-          <li>Compared 9+ OCR and vision-language models on accuracy and latency, then built post-processing that maps varied provider formats into one PostgreSQL schema. Structured extraction succeeded on 75% of nearly 100 documents.</li>
-          <li>Added rule-based checks with an LLM that explains each flagged line item in plain language. On 100 hospital bills (about 100 line items each), roughly 85% of line items were handled correctly and the rest went to human review.</li>
+          <li>Compared 9+ OCR and vision-language models on accuracy and latency, then built post-processing that maps varied provider formats into one PostgreSQL schema.</li>
+          <li>Added rule-based checks with an LLM that explains each flagged line item in plain language.</li>
           <li>Delivered a working demo (FastAPI backend, React frontend) covering upload, processing and results, and presented it to clients.</li>
         </ul>
-        <p class="stack">Python, FastAPI, React, PostgreSQL, AWS GPU instances</p>
+        <div class="decision-log">
+          <strong>Decision log</strong>
+          Chose a schema-first post-processing layer over per-provider prompts: providers change
+          formats constantly, and a single target schema made the rule checks reusable across
+          clients instead of re-prompting per format.
+        </div>
+        <p class="stack">Python · FastAPI · React · PostgreSQL · AWS GPU instances</p>
       </div>
 
       <div class="work-item">
         <h3>Crosstalk modeling for photonic integrated circuits</h3>
-        <div class="work-context">University of Vienna, Prof. Philip Walther&rsquo;s group, 2026</div>
+        <div class="work-context">University of Vienna · Prof. Philip Walther&rsquo;s group · 2026</div>
+ <p class="lead-outcome">
+          Recovered device-level crosstalk parameters from hardware measurements so crosstalk can
+          be compensated when programming the chip.
+        </p>
         <p>
           Built a physics-based inverse model fitted to hardware measurements to estimate device-level
-          crosstalk parameters, so that crosstalk can be compensated when programming the chip.
+          crosstalk parameters.
         </p>
-        <p class="stack">Python, numerical modeling, parameter estimation</p>
+        <div class="decision-log">
+          <strong>Decision log</strong>
+          Used a physics-based forward model rather than a black-box regressor: with limited chip
+          measurements, the physical structure is the regularizer that makes the inverse problem
+          well-posed.
+        </div>
+        <p class="next-step"><strong>Next:</strong> validate the fitted parameters on a held-out chip and test whether compensation generalizes across temperature.</p>
+        <p class="stack">Python · numerical modeling · parameter estimation</p>
       </div>
 
       <div class="work-item">
         <h3>Camera-in-the-loop aberration correction</h3>
-        <div class="work-context">University of Innsbruck, research assistant, 2023 to 2024</div>
+        <div class="work-context">University of Innsbruck · research assistant · 2023 to 2024</div>
+        <p class="lead-outcome">
+          Improved imaging resolution by 10% with a derivative-free optimizer using live camera feedback.
+        </p>
         <p>
           Wrote a multi-stage, derivative-free coordinate descent optimizer that uses camera feedback
-          to correct optical aberrations with a spatial light modulator. It improved imaging resolution by 10%.
+          to correct optical aberrations with a spatial light modulator.
         </p>
-        <p class="stack">Python, optimization, hardware control</p>
+        <p class="stack">Python · optimization · hardware control</p>
       </div>
 
     </div>
@@ -341,6 +628,7 @@
 
   <!-- EXPERIENCE & EDUCATION -->
   <section id="experience">
+    <span class="eyebrow">Background</span>
     <h2>Experience and education</h2>
 
     <div class="entry">
@@ -356,7 +644,7 @@
       <div class="entry-meta"><div class="entry-date">Feb 2025 to Mar 2026</div></div>
       <div class="entry-content">
         <div class="entry-title">AI/ML engineer</div>
-        <div class="entry-org">Kare4u Healthcare Solutions (intern Feb to May 2025, full-time from June 2025)</div>
+        <div class="entry-org">Kare4u Healthcare Solutions (intern Feb to May 2025, promoted to full-time June 2025)</div>
         <div class="entry-desc"><p>Document extraction, claim review and an end-to-end client demo for hospital billing data.</p></div>
       </div>
     </div>
@@ -412,23 +700,35 @@
     </div>
   </section>
 
-
-  <!-- CONTACT -->
-  <section id="contact">
-    <h2>Contact</h2>
-    <p class="section-intro">If you&rsquo;re hiring, supervising, or working on something related, I&rsquo;d be glad to hear from you.</p>
-    <ul class="contact-list">
-      <li><a href="mailto:saloni.edpa@gmail.com">saloni.edpa@gmail.com</a></li>
-      <li><a href="https://github.com/saloni644c" target="_blank" rel="noopener">github.com/saloni644c</a></li>
-      <li><a href="https://linkedin.com/in/saloni-chourasiya-sa644a" target="_blank" rel="noopener">linkedin.com/in/saloni-chourasiya-sa644a</a></li>
+  <!-- NOW -->
+  <section id="now">
+    <span class="eyebrow">Now</span>
+    <h2>What I&rsquo;m working on</h2>
+    <ul class="now-list">
+      <li>
+        <span class="now-label">Research</span>
+        Inverse modeling of thermal crosstalk in photonic integrated circuits, University of Vienna.
+      </li>
+      <li>
+        <span class="now-label">Direction</span>
+        Moving toward the hardware/software boundary for AI and AI security — adversarial robustness,
+        model integrity, and trustworthy evaluation. Reading in public; writing notes as I go.
+      </li>
+      <li>
+        <span class="now-label">Writing</span>
+        A short note framing adversarial examples as an inverse problem, connected to the
+        derivative-free optimization work from Innsbruck.
+      </li>
+      <li>
+        <span class="now-label">Open to</span>
+        AI/ML roles in Europe, especially hardware/software boundary work and AI security research.
+      </li>
     </ul>
+    <p class="updated">Last updated: December 2026</p>
   </section>
 
-</div>
-
-<footer>
-  &copy; 2026 Saloni Chourasiya
-</footer>
-
-</body>
-</html>
+  <!-- NOTES -->
+  <section id="notes">
+    <span class="eyebrow">Notes</span>
+    <h2>Writing</h2>
+   
