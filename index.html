@@ -61,7 +61,6 @@
     overflow-x: hidden;
   }
 
-  /* ---------- FRACTAL CANVAS ---------- */
   #fractal {
     position: fixed;
     inset: 0;
@@ -89,7 +88,6 @@
   a:hover { color: #fff; text-decoration: underline; }
   a:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: 2px; }
 
-  /* ---------- NAV ---------- */
   nav {
     display: flex;
     justify-content: space-between;
@@ -138,7 +136,6 @@
 
   .container { max-width: 980px; margin: 0 auto; padding: 0 28px; }
 
-  /* ---------- HERO ---------- */
   .hero {
     min-height: 92vh;
     display: flex;
@@ -222,11 +219,7 @@
   .btn-secondary { background: transparent; color: var(--ice); border-color: var(--border); }
   .btn-secondary:hover { border-color: var(--cyan); color: var(--cyan); text-decoration: none; }
 
-  .hero-right {
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-  }
+  .hero-right { display: flex; justify-content: flex-end; align-items: center; }
   .photo-panel {
     border: 1px solid var(--border);
     border-radius: 6px;
@@ -268,7 +261,6 @@
     text-transform: uppercase;
   }
 
-  /* ---------- PROOF ---------- */
   .proof-band {
     border-top: 1px solid var(--border);
     border-bottom: 1px solid var(--border);
@@ -284,10 +276,7 @@
     margin: 0 auto;
     padding: 0 28px;
   }
-  .proof {
-    padding: 30px 24px 30px 0;
-    border-right: 1px solid var(--border);
-  }
+  .proof { padding: 30px 24px 30px 0; border-right: 1px solid var(--border); }
   .proof:last-child { border-right: none; }
   .proof:not(:first-child) { padding-left: 24px; }
   .proof-number {
@@ -307,15 +296,9 @@
     max-width: 26ch;
   }
 
-  /* ---------- SECTIONS ---------- */
   section { padding: 72px 0; }
   .section-head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 10px; }
-  .section-num {
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    color: var(--cyan);
-    font-weight: 600;
-  }
+  .section-num { font-family: var(--font-mono); font-size: 0.78rem; color: var(--cyan); font-weight: 600; }
   section h2 {
     font-family: var(--font-heading);
     font-size: clamp(1.5rem, 3vw, 1.9rem);
@@ -325,7 +308,6 @@
   }
   .section-intro { color: var(--ice-dim); margin-bottom: 36px; max-width: 60ch; }
 
-  /* Focus strip */
   .focus-strip {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -337,10 +319,7 @@
     -webkit-backdrop-filter: blur(8px);
     border-radius: 6px;
   }
-  .focus-strip > div {
-    padding: 26px 24px;
-    border-right: 1px solid var(--border);
-  }
+  .focus-strip > div { padding: 26px 24px; border-right: 1px solid var(--border); }
   .focus-strip > div:last-child { border-right: none; }
   .focus-strip h3 {
     font-family: var(--font-heading);
@@ -359,7 +338,6 @@
   }
   .focus-strip .focus-link:hover { color: #fff; }
 
-  /* Work */
   .work-list { display: flex; flex-direction: column; gap: 24px; }
   .work-item {
     background: var(--card);
@@ -371,10 +349,7 @@
     -webkit-backdrop-filter: blur(10px);
     transition: border-left-color 0.2s ease, transform 0.2s ease;
   }
-  .work-item:hover {
-    border-left-color: var(--cyan);
-    transform: translateX(2px);
-  }
+  .work-item:hover { border-left-color: var(--cyan); transform: translateX(2px); }
   .work-item h3 {
     font-family: var(--font-heading);
     font-size: 1.14rem;
@@ -430,7 +405,6 @@
   .next-step { font-size: 0.88rem; color: var(--muted); max-width: 68ch; margin: 8px 0; }
   .next-step strong { color: var(--ice); font-weight: 600; }
 
-  /* Timeline */
   .entry { display: flex; flex-wrap: wrap; margin-bottom: 32px; gap: 24px; }
   .entry:last-child { margin-bottom: 0; }
   .entry-meta { flex: 0 0 200px; }
@@ -462,7 +436,6 @@
     margin: 44px 0 22px;
   }
 
-  /* Now */
   .now-list { list-style: none; max-width: 68ch; }
   .now-list li { padding: 14px 0; border-bottom: 1px solid var(--border); color: var(--ice-dim); font-size: 0.95rem; }
   .now-list li:last-child { border-bottom: none; }
@@ -477,7 +450,6 @@
   }
   .updated { margin-top: 18px; font-family: var(--font-mono); font-size: 0.74rem; color: var(--muted); }
 
-  /* Notes */
   .note-teaser {
     border: 1px solid var(--border);
     border-radius: 6px;
@@ -504,7 +476,6 @@
     letter-spacing: 0.06em;
   }
 
-  /* Contact */
   .contact-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
   .contact-list li a { font-size: 1rem; font-weight: 500; font-family: var(--font-mono); }
 
@@ -518,7 +489,6 @@
     font-family: var(--font-mono);
   }
 
-  /* ---------- RESPONSIVE ---------- */
   @media (max-width: 860px) {
     .hero { min-height: auto; padding: 56px 0 44px; }
     .hero-grid { grid-template-columns: 1fr; gap: 28px; }
@@ -538,10 +508,6 @@
     nav ul { flex-wrap: wrap; justify-content: center; gap: 0.85rem; }
     html { scroll-padding-top: 120px; }
     .work-item { padding: 20px 18px; }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    #fractal { opacity: 0.55; }
   }
 </style>
 </head>
@@ -565,7 +531,6 @@
   </ul>
 </nav>
 
-<!-- HERO -->
 <header class="hero" id="top">
   <div class="container">
     <div class="hero-grid">
@@ -610,7 +575,6 @@
   </div>
 </header>
 
-<!-- PROOF -->
 <div class="proof-band">
   <div class="proof-strip" aria-label="Selected results">
     <div class="proof">
@@ -630,7 +594,6 @@
 
 <div class="container">
 
-  <!-- FOCUS -->
   <section id="focus" style="padding-bottom: 20px;">
     <div class="focus-strip" aria-label="Areas of focus">
       <div>
@@ -651,7 +614,6 @@
     </div>
   </section>
 
-  <!-- WORK -->
   <section id="work">
     <div class="section-head">
       <span class="section-num">01</span>
@@ -747,7 +709,6 @@
     </div>
   </section>
 
-  <!-- EXPERIENCE -->
   <section id="experience">
     <div class="section-head">
       <span class="section-num">02</span>
@@ -764,13 +725,4 @@
     </div>
 
     <div class="entry">
-      <div class="entry-meta"><div class="entry-date">Feb 2025 to Mar 2026</div></div>
-      <div class="entry-content">
-        <div class="entry-title">AI/ML engineer</div>
-        <div class="entry-org">Kare4u Healthcare Solutions (intern Feb to May 2025, promoted to full-time June 2025)</div>
-        <div class="entry-desc"><p>Document extraction, claim review and an end-to-end client demo for hospital billing data.</p></div>
-      </div>
-    </div>
-
-    <div class="entry">
-      <div class="entry-meta"><div class="entry-date">Aug 2023 to Nov 2024</div
+      <div class="entry-meta"><div class="entry-date">
